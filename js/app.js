@@ -128,7 +128,8 @@ function kayitBasligi(k) {
   if (k.baslik) return k.baslik;
   if (k.atifYapan && k.atifYapan.trdizinId) return "TR Dizin yayını (no. " + k.atifYapan.trdizinId + ")";
   const liste = SECENEKLER[k.tur];
-  return secenekAdi(liste, k.alt) || TUR_ADLARI[k.tur] || "Kayıt";
+  const ad = secenekAdi(liste, k.alt) || TUR_ADLARI[k.tur] || "Kayıt";
+  return k.tur === "atif" && !k.atifYapan && k.adet > 1 ? ad + " · " + k.adet + " atıf" : ad;
 }
 
 function atifAlanAdi(k) {
@@ -830,7 +831,7 @@ function profilSayfasi() {
   h += '<div class="kart"><h2 style="margin-top:0">Yedekleme</h2><p>Verileriniz yalnızca bu telefonda durur. Telefon değiştirirken ya da tarayıcı verilerini silmeden önce yedek alın.</p>' +
     '<div class="dugmeler"><button class="dugme" id="yedek-al">Yedeği indir</button><label class="dugme ikincil" style="margin:0">Yedekten geri yükle<input type="file" id="yedek-yukle" accept=".json,application/json" hidden></label></div>' +
     '<div class="dugmeler"><button class="dugme ikincil" id="csv-al">Eserleri Excel için indir (CSV)</button></div>' + kopyaKarti() + "</div>";
-  h += '<div class="kart"><h2 style="margin-top:0">Verileri sil</h2><p class="soluk">Bütün eserler ve profil bilgileri bu telefondan silinir.</p><div class="dugmeler"><button class="dugme tehlike" id="hepsini-sil">Tüm verileri sil</button></div></div>';
+  h += '<div class="kart"><h2 style="margin-top:0">Verileri sil</h2><p class="soluk">Bütün eserler, profil bilgileri ve otomatik kopya bu telefondan silinir.</p><div class="dugmeler"><button class="dugme tehlike" id="hepsini-sil">Tüm verileri sil</button></div></div>';
   sayfa.innerHTML = h;
 
   const form = document.getElementById("profil");
@@ -858,7 +859,8 @@ function profilSayfasi() {
     try {
       const v = JSON.parse(await dosyaOku(f, false));
       if (!v || !Array.isArray(v.kayitlar)) throw new Error("Bu dosya bir Doçentlik Defteri yedeği gibi görünmüyor");
-      if (!confirm("Yedekteki " + v.kayitlar.length + " kayıt bu telefondaki verilerin yerine geçsin mi?")) return;
+      if (!confirm("Yedekteki " + v.kayitlar.length + " kayıt bu telefondaki verilerin yerine geçsin mi? Şimdiki kayıtlarınız otomatik kopya olarak saklanır.")) return;
+      depo.simdikiniSakla(localStorage, bugun(), "yedek yüklenmeden önceki hâl");
       localStorage.setItem(ANAHTAR, JSON.stringify({ surum: 1, profil: v.profil || {}, kayitlar: v.kayitlar }));
       veri = yukle();
       bildir("Yedek geri yüklendi.");
@@ -869,7 +871,7 @@ function profilSayfasi() {
   document.getElementById("hepsini-sil").onclick = function () {
     if (!confirm("Bütün veriler silinsin mi? Bu işlem geri alınamaz.")) return;
     if (!confirm("Yedek aldıysanız devam edin. Silinsin mi?")) return;
-    localStorage.removeItem(ANAHTAR);
+    depo.hepsiniSil(localStorage);
     veri = bosVeri();
     bildir("Veriler silindi.");
     location.hash = "#/";

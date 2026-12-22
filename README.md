@@ -21,7 +21,8 @@ Uygulama derleme gerektirmeyen bir PWA'dır (HTML, CSS, JavaScript modülleri) v
 Veriler `localStorage` içinde `docentlik-defteri` anahtarında durur. Bu anahtar ve veri biçimi sürümler arasında değişmez. `js/depo.js` asıl veriye yazmaz, yanına ek anahtarlar koyar:
 
 - Uygulama yeni bir sürümle ilk açıldığında asıl verinin dokunulmamış kopyası `docentlik-defteri-onceki` anahtarına alınır. Profil sayfasından geri yüklenebilir, geri yüklerken şimdiki veri de kopya olarak saklanır.
-- Boş ya da bozuk veri, dolu bir kopyanın üstüne yazılmaz.
+- Boş ya da bozuk veri, dolu bir kopyanın üstüne yazılmaz. Yedek dosyası yüklenirken de şimdiki veri önce kopyaya alınır.
+- "Tüm verileri sil" kopyayı da siler, çünkü kullanıcı verinin telefonda kalmamasını istemiştir.
 - İlk kayıtla birlikte tarayıcıdan kalıcı saklama (`navigator.storage.persist`) istenir, böylece yer darlığında tarayıcı kayıtları kendiliğinden silmez.
 - En az beş kayıt varsa ve 30 günden uzun süredir yedek indirilmediyse Özet sayfası yedek hatırlatır.
 - Service worker yalnızca `docentlik-` ile başlayan dosya önbelleklerini yeniler, `localStorage` verisine dokunmaz.

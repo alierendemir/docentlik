@@ -62,6 +62,18 @@ export function kopyayiGeriYukle(depo, tarih) {
   return true;
 }
 
+/* Şimdiki veriyi, üstüne başka bir veri yazılmadan önce kopya olarak saklar (ör. yedek dosyası yüklenirken). */
+export function simdikiniSakla(depo, tarih, etiket) {
+  const ham = oku(depo, ANAHTAR);
+  if (!ham || kayitSayisi(ham) <= 0) return false;
+  return yaz(depo, KOPYA_ANAHTARI, JSON.stringify({ tarih: tarih, surum: etiket, veri: ham }));
+}
+
+/* "Tüm verileri sil" seçildiğinde kopyalar da silinir, çünkü kullanıcı verinin telefonda kalmamasını istemiştir. */
+export function hepsiniSil(depo) {
+  [ANAHTAR, KOPYA_ANAHTARI, YEDEK_ANAHTARI].forEach(function (k) { try { depo.removeItem(k); } catch (e) { /* yok sayılır */ } });
+}
+
 export function yedekAlindi(depo, tarih) { yaz(depo, YEDEK_ANAHTARI, tarih); }
 
 /* En az 5 kayıt varsa ve 30 günden uzun süredir yedek indirilmediyse hatırlatma gösterilir. */

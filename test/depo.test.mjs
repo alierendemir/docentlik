@@ -66,3 +66,19 @@ test("yedek hatırlatması", () => {
   assert.equal(d.yedekHatirlatmasi(depo, 6, "2026-12-22"), null);
   assert.deepEqual(d.yedekHatirlatmasi(depo, 6, "2027-01-15"), { hic: false, gun: 45 });
 });
+
+test("yedek dosyası yüklenmeden önce şimdiki veri saklanır", () => {
+  const depo = sahteDepo({ "docentlik-defteri": eskiVeri });
+  assert.equal(d.simdikiniSakla(depo, "2026-12-22", "yedek yüklenmeden önceki hâl"), true);
+  assert.equal(d.kopyaBilgisi(depo).veri, eskiVeri);
+});
+
+test("tüm verileri sil kopyayı da siler", () => {
+  const depo = sahteDepo({ "docentlik-defteri": eskiVeri });
+  d.surumKopyasiAl(depo, "1.2.0", "2026-12-22");
+  d.yedekAlindi(depo, "2026-12-22");
+  d.hepsiniSil(depo);
+  assert.equal(depo.getItem(d.ANAHTAR), null);
+  assert.equal(d.kopyaBilgisi(depo), null);
+  assert.equal(depo.getItem(d.YEDEK_ANAHTARI), null);
+});
