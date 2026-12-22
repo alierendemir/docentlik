@@ -28,7 +28,7 @@ jobs:
       - name: Siteyi hazırla
         run: |
           mkdir -p _site
-          cp -r index.html styles.css manifest.webmanifest sw.js gizlilik.html .nojekyll js icons _site/
+          cp -r index.html styles.css manifest.webmanifest sw.js gizlilik.html sitemap.xml .nojekyll js icons _site/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
