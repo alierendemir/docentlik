@@ -4,7 +4,7 @@ import * as ia from "./iceaktar.js";
 import * as at from "./atif.js";
 import * as depo from "./depo.js";
 
-const SURUM = "1.2.0";
+const SURUM = "1.2.1";
 const ANAHTAR = depo.ANAHTAR; /* "docentlik-defteri": anahtar ve veri biçimi değişmez */
 const REHBER = "https://docentlikdefteri.wordpress.com/";
 const sayfa = document.getElementById("sayfa");
@@ -23,12 +23,6 @@ const TUR_ADLARI = {
   editorluk: "Editörlük",
   diger: "Diğer (13. madde)"
 };
-
-const DIGER_UYGULAMALAR = [
-  { ad: "Sosyoloji Cebimde", aciklama: "Kavramlar, kuramcılar, makaleler ve tez yazım rehberi", adres: "https://alierendemir.github.io/sosyoloji/", harf: "S" },
-  { ad: "Türkü Defteri", aciklama: "Deyiş, nefes ve türkü sözleri, bağlama akort aleti", adres: "https://alierendemir.github.io/turku/", harf: "T" },
-  { ad: "Ali Eren Demir", aciklama: "Yazılar, şiirler, ders notları ve yayınlar", adres: "https://alierendemir.github.io/ali-eren-demir/", harf: "A" }
-];
 
 const GELISTIRICI = {
   ad: "Ali Eren Demir",
@@ -923,9 +917,7 @@ function hakkindaSayfasi() {
   h += '<div class="kart"><h2 style="margin-top:0">Geliştiren</h2><p><strong>' + esc(GELISTIRICI.ad) + "</strong></p><div class=\"dugmeler\">" +
     GELISTIRICI.baglantilar.map(function (b) { return '<a class="dugme ikincil kucuk" href="' + esc(b[1]) + '" target="_blank" rel="noopener">' + esc(b[0]) + "</a>"; }).join("") + "</div></div>";
 
-  h += '<div class="kart"><h2 style="margin-top:0">Diğer uygulamalarım</h2>' + DIGER_UYGULAMALAR.map(function (u) {
-    return '<a class="uygulama" href="' + esc(u.adres) + '" target="_blank" rel="noopener"><span class="yer">' + esc(u.harf) + "</span><span><strong>" + esc(u.ad) + '</strong><span class="eser-alt" style="display:block">' + esc(u.aciklama) + "</span></span></a>";
-  }).join("") + "</div>";
+  h += '<div class="kart" data-aed-uygulamalar="docentlik" data-hitap="siz"></div>';
   sayfa.innerHTML = h;
   document.getElementById("paylas-hakkinda").onclick = uygulamayiPaylas;
   kurulumDugmesi();

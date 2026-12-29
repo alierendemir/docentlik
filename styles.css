@@ -194,3 +194,8 @@ details summary { cursor: pointer; font-weight: 600; }
 .yedek-hatirlat { border-left: 4px solid var(--vurgu); }
 .otomatik-kopya { margin-top: 1rem; padding-top: .9rem; border-top: 1px solid var(--yuzey-2); }
 .otomatik-kopya p { margin: .3rem 0 0; font-size: .9rem; }
+
+/* Klavyeyle gezinenler için odak çizgisi ve hareket azaltma tercihi */
+a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--vurgu); outline-offset: 2px; }
+main:focus-visible { outline: none; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
